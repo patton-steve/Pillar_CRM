@@ -310,5 +310,17 @@ CREATE SECURITY POLICY sec.TenantIsolationPolicy
     ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON admin.SavedReportParameter AFTER UPDATE,
     ADD FILTER PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON admin.SavedReportRun,
     ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON admin.SavedReportRun AFTER INSERT,
-    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON admin.SavedReportRun AFTER UPDATE
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON admin.SavedReportRun AFTER UPDATE,
+    ADD FILTER PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Question,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Question AFTER INSERT,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Question AFTER UPDATE,
+    ADD FILTER PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Intake,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Intake AFTER INSERT,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Intake AFTER UPDATE,
+    ADD FILTER PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Answer,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Answer AFTER INSERT,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Answer AFTER UPDATE,
+    ADD FILTER PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Draft,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Draft AFTER INSERT,
+    ADD BLOCK  PREDICATE sec.fn_TenantAccessPredicate(TenantId) ON scope.Draft AFTER UPDATE
 WITH (STATE = ON, SCHEMABINDING = ON);

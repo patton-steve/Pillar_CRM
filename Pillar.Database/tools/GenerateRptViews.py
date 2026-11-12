@@ -368,6 +368,51 @@ CROSS APPLY (SELECT IIF(b.DueDate < """ + TODAY + """, DATEDIFF(DAY, b.DueDate, 
              "Sort order of AgingBucket, 0 (Current) to 4 (Over 90)."),
         ],
     ),
+    dict(
+        name="ScopeIntake",
+        description=("One row per client being scoped (a prospect's scoping intake): stage, fit score, how many "
+                     "questions are answered, and the latest Pilo scope draft's fee and effort. Join to rpt.Client on "
+                     "ClientId. Needs scope.view."),
+        source="""scope.Intake AS i
+JOIN crm.Client AS c ON c.TenantId = i.TenantId AND c.Id = i.ClientId
+JOIN lkp.ClientStatus AS cs ON cs.TenantId = c.TenantId AND cs.Id = c.ClientStatusId
+LEFT JOIN lkp.SystemCode AS st ON st.LookupName = 'ScopeStage' AND st.SystemCode = i.StageCode
+LEFT JOIN lkp.SystemCode AS tier ON tier.LookupName = 'ScopeSupportTier' AND tier.SystemCode = i.SupportTierCode
+OUTER APPLY (SELECT COUNT(CASE WHEN x.ValueText IS NOT NULL THEN 1 END) AS AnsweredCount, MAX(x.ModifiedAt) AS LastAnswerAt
+             FROM scope.Answer AS x WHERE x.TenantId = i.TenantId AND x.IntakeId = i.Id) AS a
+OUTER APPLY (SELECT COUNT(*) AS DraftCount FROM scope.Draft AS y WHERE y.TenantId = i.TenantId AND y.IntakeId = i.Id) AS dc
+OUTER APPLY (SELECT TOP (1) z.Version, z.CreatedAt, z.ImplementationFee, z.TotalDays, z.TotalWeeks,
+                    JSON_VALUE(z.ScopeJson, '$.estimate.supportMonthly') AS SupportMonthly, JSON_VALUE(z.ScopeJson, '$.title') AS Title
+             FROM scope.Draft AS z WHERE z.TenantId = i.TenantId AND z.IntakeId = i.Id ORDER BY z.Version DESC) AS d""",
+        where=f"c.DeletedAt IS NULL AND {perm('i.TenantId', 'scope.view')}",
+        columns=[
+            ("ClientId", "i.ClientId", ID_NOTE),
+            ("ClientName", "c.Name", "Name of the client (prospect) being scoped."),
+            ("ClientStatusCode", "cs.SystemCode", "Client status code: PROSPECT, ACTIVE or INACTIVE."),
+            ("Stage", "st.Description", "Scoping stage name: Inquiry, Discovery, Proposal, Won or Lost."),
+            ("StageCode", "i.StageCode", "Scoping stage code: INQUIRY, DISCOVERY, PROPOSAL, WON or LOST; use it for filtering."),
+            ("StageChangedDate", "CAST(i.StageChangedAt AS DATE)", "Date the intake moved to its current stage (UTC)."),
+            ("FitTotal", "CONVERT(INT, ISNULL(i.FitTemplate, 0) + ISNULL(i.FitBudget, 0) + ISNULL(i.FitDecisionMaker, 0) "
+                         "+ ISNULL(i.FitTimeline, 0) + ISNULL(i.FitOngoing, 0))",
+             "Fit score out of 10 (five factors scored 0 to 2): 8 or more is a strong fit, 5 to 7 a second look, under 5 usually declined."),
+            ("FitFactorsScored", "IIF(i.FitTemplate IS NULL, 0, 1) + IIF(i.FitBudget IS NULL, 0, 1) + IIF(i.FitDecisionMaker IS NULL, 0, 1) "
+                                 "+ IIF(i.FitTimeline IS NULL, 0, 1) + IIF(i.FitOngoing IS NULL, 0, 1)",
+             "How many of the five fit factors have been scored (0 to 5)."),
+            ("AnsweredCount", "ISNULL(a.AnsweredCount, 0)", "Number of scoping questions answered so far."),
+            ("LastAnswerDate", "CAST(a.LastAnswerAt AS DATE)", "Date an answer was last saved (UTC)."),
+            ("DayRate", "i.DayRate", "The consultant's day rate for pricing this scope, if set."),
+            ("SupportTier", "tier.Description", "Support contract tier offered: Essential, Standard or Premium."),
+            ("DraftCount", "ISNULL(dc.DraftCount, 0)", "Number of Pilo scope drafts made for this client."),
+            ("LatestDraftVersion", "d.Version", "Version number of the latest scope draft, if any."),
+            ("LatestDraftDate", "CAST(d.CreatedAt AS DATE)", "Date of the latest scope draft (UTC), if any."),
+            ("LatestDraftTitle", "CONVERT(NVARCHAR(400), d.Title)", "Title of the latest scope draft."),
+            ("ImplementationFee", "d.ImplementationFee", "Implementation fee from the latest scope draft, in the company's currency; empty when no day rate was set."),
+            ("TotalDays", "d.TotalDays", "Total implementation effort in days from the latest scope draft."),
+            ("TotalWeeks", "d.TotalWeeks", "Timeline in weeks from the latest scope draft."),
+            ("SupportMonthly", "TRY_CAST(TRY_CAST(d.SupportMonthly AS FLOAT) AS DECIMAL(19,2))", "Monthly support contract price from the latest scope draft, if set."),
+            ("CreatedDate", "CAST(i.CreatedAt AS DATE)", "Date scoping started for this client (UTC)."),
+        ],
+    ),
 ]
 
 

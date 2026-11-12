@@ -66,7 +66,30 @@ USING (VALUES
     ('NoteType',         'CALL',        N'Phone or video call', 10),
     ('NoteType',         'MEETING',     N'Meeting', 20),
     ('NoteType',         'EMAIL',       N'Email', 30),
-    ('NoteType',         'NOTE',        N'General note', 40)
+    ('NoteType',         'NOTE',        N'General note', 40),
+    -- handoff 27, client scoping: the Description is the label the app shows
+    ('ScopeStage',       'INQUIRY',     N'Inquiry', 10),
+    ('ScopeStage',       'DISCOVERY',   N'Discovery', 20),
+    ('ScopeStage',       'PROPOSAL',    N'Proposal', 30),
+    ('ScopeStage',       'WON',         N'Won', 40),
+    ('ScopeStage',       'LOST',        N'Lost', 50),
+    ('ScopeSupportTier', 'ESSENTIAL',   N'Essential', 10),
+    ('ScopeSupportTier', 'STANDARD',    N'Standard', 20),
+    ('ScopeSupportTier', 'PREMIUM',     N'Premium', 30),
+    ('ScopeHosting',     'HOSTED_BY_US',  N'Hosted by us', 10),
+    ('ScopeHosting',     'THEIR_AZURE',   N'Their Azure', 20),
+    ('ScopeHosting',     'THEIR_ON_PREM', N'Their on-prem server', 30),
+    ('ScopeBranch',      'crm',            N'CRM (clients and contacts)', 10),
+    ('ScopeBranch',      'sales-pipeline', N'Sales pipeline / deals', 20),
+    ('ScopeBranch',      'ats',            N'Recruiting / ATS', 30),
+    ('ScopeBranch',      'time',           N'Time entry', 40),
+    ('ScopeBranch',      'billing-ar',     N'Billing / invoicing', 50),
+    ('ScopeBranch',      'ap-expenses',    N'Bills / expenses / payables', 60),
+    ('ScopeBranch',      'support',        N'Support desk / tickets', 70),
+    ('ScopeBranch',      'client-portal',  N'Client portal (their customers sign in)', 80),
+    ('ScopeBranch',      'saas',           N'Resell as SaaS', 90),
+    ('ScopeBranch',      'website',        N'Website', 100),
+    ('ScopeBranch',      'integration',    N'Integration / automation', 110)
 ) AS s (LookupName, SystemCode, Description, SortOrder)
 ON t.LookupName = s.LookupName AND t.SystemCode = s.SystemCode
 WHEN MATCHED THEN UPDATE SET Description = s.Description, SortOrder = s.SortOrder
@@ -607,6 +630,7 @@ USING (VALUES
     ('INVOICING',      N'Invoicing',          N'Invoice runs, drafts, issuing and voids.', 60),
     ('PAYMENTS',       N'Payments',           N'Client payments, credit memos and refunds.', 70),
     ('BILLS',          N'Bills & vendors',    N'Vendors, bills, approval and bill payments.', 80),
+    ('SCOPING',        N'Scoping',            N'Prospect scoping: intake questions, pricing and Pilo scope drafts.', 15),
     ('REPORTS',        N'Reports',            N'Canned reports.', 90),
     ('PILO',           N'Pilo',               N'Pilo AI: Polish, Ask Pilo reports, saved and shared reports, and Pilo Help.', 95),
     ('SETTINGS',       N'Settings',           N'Account settings, branding, email and layouts.', 100),
@@ -625,6 +649,9 @@ USING (
     FROM (VALUES
     ('client.view',       'CLIENTS',        N'View clients',            N'See clients, contacts, notes and billing profiles.', 10, 1),
     ('client.edit',       'CLIENTS',        N'Edit clients',            N'Add and edit clients, contacts and billing profiles.', 20, 1),
+    ('scope.view',        'SCOPING',        N'View scoping',            N'See a client''s Scoping tab, its answers and scope drafts.', 25, 1),
+    ('scope.edit',        'SCOPING',        N'Edit scoping',            N'Answer scoping questions, set the stage, fit score and pricing.', 26, 1),
+    ('scope.draft',       'SCOPING',        N'Draft scopes with Pilo',  N'Have Pilo draft a scope from the answers (a Pilo model call).', 27, 1),
     ('project.view',      'PROJECTS',       N'View projects',           N'See projects and their tasks.', 30, 1),
     ('project.edit',      'PROJECTS',       N'Edit projects',           N'Add and edit projects, budgets and milestones.', 40, 1),
     ('project.members',   'PROJECTS',       N'Assign people',           N'Add and remove people on a project.', 50, 1),
@@ -695,6 +722,9 @@ MERGE sec.DefaultRolePermission AS t
 USING (VALUES
     ('ADMIN', 'client.view'),
     ('ADMIN', 'client.edit'),
+    ('ADMIN', 'scope.view'),
+    ('ADMIN', 'scope.edit'),
+    ('ADMIN', 'scope.draft'),
     ('ADMIN', 'project.view'),
     ('ADMIN', 'project.edit'),
     ('ADMIN', 'project.members'),
@@ -848,8 +878,14 @@ FROM sec.UserCredential AS c
 JOIN admin.Tenant AS t ON t.Id = c.TenantId
 WHERE c.EmailVerifiedAt IS NULL AND c.PasswordHash IS NOT NULL AND t.Status <> 'SETUP';
 
+-- handoff 27: Pillar's scoping question bank (scope.DefaultQuestion), generated from Scripts/Seed/scope-question-bank.json
+:r .\Seed\ScopeQuestions.sql
+
 -- existing tenants get lookup lists added since they signed up (insert-only; tenant edits are kept)
 EXEC lkp.usp_SyncTenantLookups;
+
+-- handoff 27: every tenant gets new scoping questions; questions a tenant hasn't edited follow Pillar's wording
+EXEC scope.usp_SyncTenantQuestions;
 
 -- handoff 25: tenants' existing Credit Card payment method gets its SystemCode (the sync above only adds rows)
 UPDATE pm SET SystemCode = d.SystemCode

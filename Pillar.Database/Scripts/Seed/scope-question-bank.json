@@ -1,0 +1,2185 @@
+{
+ "branches": [
+  {
+   "code": "crm",
+   "label": "CRM (clients and contacts)"
+  },
+  {
+   "code": "sales-pipeline",
+   "label": "Sales pipeline / deals"
+  },
+  {
+   "code": "ats",
+   "label": "Recruiting / ATS"
+  },
+  {
+   "code": "time",
+   "label": "Time entry"
+  },
+  {
+   "code": "billing-ar",
+   "label": "Billing / invoicing"
+  },
+  {
+   "code": "ap-expenses",
+   "label": "Bills / expenses / payables"
+  },
+  {
+   "code": "support",
+   "label": "Support desk / tickets"
+  },
+  {
+   "code": "client-portal",
+   "label": "Client portal (their customers sign in)"
+  },
+  {
+   "code": "saas",
+   "label": "Resell as SaaS"
+  },
+  {
+   "code": "website",
+   "label": "Website"
+  },
+  {
+   "code": "integration",
+   "label": "Integration / automation"
+  }
+ ],
+ "questions": [
+  {
+   "code": "P0.01",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "Company name (legal and trading name if different)",
+   "answerType": "text",
+   "sortOrder": 10
+  },
+  {
+   "code": "P0.02",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "Main contact: name, title, email, phone. Are they the decision maker?",
+   "answerType": "text",
+   "sortOrder": 20
+  },
+  {
+   "code": "P0.03",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "Industry and what the business does, in a sentence",
+   "answerType": "text",
+   "sortOrder": 30
+  },
+  {
+   "code": "P0.04",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "Company size: employees, locations, and annual revenue band (under $1M, $1-5M, $5-25M, $25-100M, over $100M)",
+   "answerType": "text",
+   "sortOrder": 40
+  },
+  {
+   "code": "P0.05",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "Who are their customers (businesses, consumers, government, patients, candidates...)?",
+   "answerType": "multi",
+   "sortOrder": 50,
+   "options": [
+    "Businesses",
+    "Consumers",
+    "Government",
+    "Patients",
+    "Candidates",
+    "Other"
+   ]
+  },
+  {
+   "code": "P0.06",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Who they are",
+   "text": "How did they find us? Referral from whom?",
+   "answerType": "text",
+   "sortOrder": 60
+  },
+  {
+   "code": "P0.07",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "What prompted this now? What's broken, slow or missing today?",
+   "answerType": "text",
+   "sortOrder": 70
+  },
+  {
+   "code": "P0.08",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "How do they handle it today (spreadsheets, paper, an off-the-shelf tool, an old custom system)? Name the tools.",
+   "answerType": "list",
+   "sortOrder": 80
+  },
+  {
+   "code": "P0.09",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "If this went perfectly, what would be different in six months?",
+   "answerType": "text",
+   "sortOrder": 90
+  },
+  {
+   "code": "P0.10",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Deliverable type: (A) marketing website, (B) internal platform, (C) their own SaaS product, (D) integration or automation. Pick all that apply.",
+   "answerType": "multi",
+   "sortOrder": 100,
+   "options": [
+    "A. Marketing website",
+    "B. Internal platform",
+    "C. Their own SaaS product",
+    "D. Integration or automation"
+   ]
+  },
+  {
+   "code": "P0.11",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Purpose in one line: what will people mainly do in it?",
+   "answerType": "text",
+   "sortOrder": 110
+  },
+  {
+   "code": "P0.12",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Which of these does it need to handle? CRM (clients and contacts) · sales pipeline / deals · recruiting / ATS · time entry · billing / invoicing · bills / expenses / payables · support desk / tickets · client portal (their customers sign in) · resell as SaaS · website · integration / automation · other",
+   "answerType": "multi",
+   "sortOrder": 120,
+   "options": [
+    "CRM (clients and contacts)",
+    "Sales pipeline / deals",
+    "Recruiting / ATS",
+    "Time entry",
+    "Billing / invoicing",
+    "Bills / expenses / payables",
+    "Support desk / tickets",
+    "Client portal (their customers sign in)",
+    "Resell as SaaS",
+    "Website",
+    "Integration / automation",
+    "Other"
+   ]
+  },
+  {
+   "code": "P0.13",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Rough number of people using it: staff, and outside users (customers, vendors, candidates)",
+   "answerType": "number",
+   "sortOrder": 130
+  },
+  {
+   "code": "P0.20",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Will those people be mainly on phones, on desktops, or a mix?",
+   "answerType": "pick",
+   "sortOrder": 140,
+   "options": [
+    "Mostly phones",
+    "Mostly desktops",
+    "A mix"
+   ]
+  },
+  {
+   "code": "P0.14",
+   "phase": "PRE",
+   "branch": null,
+   "section": "What they want",
+   "text": "Have they looked at off-the-shelf tools (Salesforce, HubSpot, Bullhorn, QuickBooks...)? Why weren't they enough?",
+   "answerType": "text",
+   "sortOrder": 150
+  },
+  {
+   "code": "P0.15",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Constraints",
+   "text": "Target date, and is it tied to anything (season, contract, funding, audit)?",
+   "answerType": "text",
+   "sortOrder": 160
+  },
+  {
+   "code": "P0.16",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Constraints",
+   "text": "Budget band: under $10k, $10-25k, $25-75k, $75-150k, over $150k, or not yet set",
+   "answerType": "pick",
+   "sortOrder": 170,
+   "options": [
+    "Under $10k",
+    "$10-25k",
+    "$25-75k",
+    "$75-150k",
+    "Over $150k",
+    "Not set yet"
+   ]
+  },
+  {
+   "code": "P0.17",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Constraints",
+   "text": "Who signs off on the purchase, and who else needs to approve?",
+   "answerType": "text",
+   "sortOrder": 180
+  },
+  {
+   "code": "P0.18",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Constraints",
+   "text": "Any must-haves we should know now: Microsoft 365 or Google sign-in, on-prem hosting, HIPAA, specific software to connect?",
+   "answerType": "multi",
+   "sortOrder": 190,
+   "options": [
+    "Microsoft 365 sign-in",
+    "Google sign-in",
+    "On-prem hosting",
+    "HIPAA",
+    "Specific software to connect",
+    "None"
+   ]
+  },
+  {
+   "code": "P0.19",
+   "phase": "PRE",
+   "branch": null,
+   "section": "Constraints",
+   "text": "Who will look after it after launch (their IT, a staff member, us on a retainer)?",
+   "answerType": "pick",
+   "sortOrder": 200,
+   "options": [
+    "Their IT",
+    "A staff member",
+    "Us, on a support contract",
+    "Not decided"
+   ]
+  },
+  {
+   "code": "P1.01",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "List the user types (e.g. owner, manager, recruiter, accountant, field tech). For each: rough count, what they mainly do, and whether they'll be primarily on mobile or desktop.",
+   "answerType": "list",
+   "sortOrder": 210
+  },
+  {
+   "code": "P1.02",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "Who should see everything, and who should only see their own records or their team's?",
+   "answerType": "text",
+   "sortOrder": 220
+  },
+  {
+   "code": "P1.03",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "What needs approval, and by whom (timesheets, invoices, discounts, expenses, new clients)?",
+   "answerType": "list",
+   "sortOrder": 230
+  },
+  {
+   "code": "P1.04",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "Do outside people need to sign in (their customers, vendors, candidates, contractors)? What may they see and do?",
+   "answerType": "list",
+   "sortOrder": 240
+  },
+  {
+   "code": "P1.05",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "Expected growth in users over two years",
+   "answerType": "number",
+   "sortOrder": 250
+  },
+  {
+   "code": "P1.06",
+   "phase": "DISC",
+   "branch": null,
+   "section": "People and roles",
+   "text": "Sign-in: Microsoft 365, Google Workspace, or passwords? Is MFA required?",
+   "answerType": "pick",
+   "sortOrder": 260,
+   "options": [
+    "Microsoft 365",
+    "Google Workspace",
+    "Passwords",
+    "A mix"
+   ]
+  },
+  {
+   "code": "P1.07",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Organization and tenancy",
+   "text": "One company, or several companies / brands / locations that must keep data apart?",
+   "answerType": "pick",
+   "sortOrder": 270,
+   "options": [
+    "One company",
+    "Several companies or brands kept apart",
+    "Resold as SaaS"
+   ]
+  },
+  {
+   "code": "P1.08",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Organization and tenancy",
+   "text": "If several: does anyone need to see across all of them?",
+   "answerType": "yesno",
+   "sortOrder": 280,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.09",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Organization and tenancy",
+   "text": "Will they ever sell this system to other businesses?",
+   "answerType": "yesno",
+   "sortOrder": 290,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.10",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Organization and tenancy",
+   "text": "Departments, teams, regions or branches that records belong to?",
+   "answerType": "list",
+   "sortOrder": 300
+  },
+  {
+   "code": "P1.11",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "Record type inventory: name, now/later, rough count today, rough count per year, owner (who creates it)",
+   "answerType": "list",
+   "sortOrder": 310
+  },
+  {
+   "code": "P1.12",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "For each type: the key fields and any field they always have to look up somewhere else",
+   "answerType": "list",
+   "sortOrder": 320
+  },
+  {
+   "code": "P1.13",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "How are record types related (a client has many projects; a placement links a candidate and a job)?",
+   "answerType": "text",
+   "sortOrder": 330
+  },
+  {
+   "code": "P1.14",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "Do records need their own numbers (INV-00123, JOB-2026-014)? Format?",
+   "answerType": "list",
+   "sortOrder": 340
+  },
+  {
+   "code": "P1.15",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "Do different clients or teams need extra fields the others don't?",
+   "answerType": "yesno",
+   "sortOrder": 350,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.16",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "Do they attach files (resumes, contracts, photos, receipts)? Typical size and volume?",
+   "answerType": "list",
+   "sortOrder": 360
+  },
+  {
+   "code": "P1.17",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Record types",
+   "text": "Notes, comments, @mentions, activity history on records?",
+   "answerType": "yesno",
+   "sortOrder": 370,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.18",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "For each main record type: the statuses it goes through, start to finish",
+   "answerType": "list",
+   "sortOrder": 380
+  },
+  {
+   "code": "P1.19",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "What triggers each change (a person, a date, another record)? Any automatic steps?",
+   "answerType": "text",
+   "sortOrder": 390
+  },
+  {
+   "code": "P1.20",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "Who needs to be told when something happens (in app, email, text)?",
+   "answerType": "list",
+   "sortOrder": 400
+  },
+  {
+   "code": "P1.21",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "Deadlines, reminders or SLAs?",
+   "answerType": "list",
+   "sortOrder": 410
+  },
+  {
+   "code": "P1.22",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "Documents the system must produce (quotes, invoices, contracts, letters, reports)?",
+   "answerType": "list",
+   "sortOrder": 420
+  },
+  {
+   "code": "P1.23",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Workflows and statuses",
+   "text": "Email sent from the system: to whom, and from whose address?",
+   "answerType": "list",
+   "sortOrder": 430
+  },
+  {
+   "code": "P1.24",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Reporting",
+   "text": "Top five reports or numbers they look at weekly. Who uses each?",
+   "answerType": "list",
+   "sortOrder": 440
+  },
+  {
+   "code": "P1.25",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Reporting",
+   "text": "Dashboards or a home page per role?",
+   "answerType": "yesno",
+   "sortOrder": 450,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.26",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Reporting",
+   "text": "Ad-hoc questions they'd like to ask in plain English (\"which clients haven't paid in 60 days?\")",
+   "answerType": "list",
+   "sortOrder": 460
+  },
+  {
+   "code": "P1.27",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Reporting",
+   "text": "Exports needed (Excel, CSV, PDF, accounting)?",
+   "answerType": "multi",
+   "sortOrder": 470,
+   "options": [
+    "Excel",
+    "CSV",
+    "PDF",
+    "Accounting export"
+   ]
+  },
+  {
+   "code": "P1.28",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Data and integrations",
+   "text": "Data to bring over at launch: from which systems, how many rows, how clean?",
+   "answerType": "list",
+   "sortOrder": 480
+  },
+  {
+   "code": "P1.29",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Data and integrations",
+   "text": "Systems it must talk to after launch (accounting, payroll, email, calendar, job boards, payment processor)",
+   "answerType": "list",
+   "sortOrder": 490
+  },
+  {
+   "code": "P1.30",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Data and integrations",
+   "text": "Any of those one-way or two-way? Real-time or nightly is fine?",
+   "answerType": "text",
+   "sortOrder": 500
+  },
+  {
+   "code": "P1.31",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Data and integrations",
+   "text": "Card or bank payments taken through the system?",
+   "answerType": "yesno",
+   "sortOrder": 510,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.32",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Where should it run: their Azure, their on-prem Windows server, or hosted by us?",
+   "answerType": "pick",
+   "sortOrder": 520,
+   "options": [
+    "Their Azure",
+    "Their on-prem Windows server",
+    "Hosted by us",
+    "Not decided"
+   ]
+  },
+  {
+   "code": "P1.33",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Do they already run SQL Server? Who manages their IT?",
+   "answerType": "text",
+   "sortOrder": 530
+  },
+  {
+   "code": "P1.34",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Sensitive data: health (HIPAA), SSNs, payment cards, background checks, minors?",
+   "answerType": "multi",
+   "sortOrder": 540,
+   "options": [
+    "Health (HIPAA)",
+    "SSNs",
+    "Payment cards",
+    "Background checks",
+    "Minors",
+    "None"
+   ]
+  },
+  {
+   "code": "P1.35",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Required certifications or audits (SOC 2, ISO, state rules)? Data must stay in a region?",
+   "answerType": "text",
+   "sortOrder": 550
+  },
+  {
+   "code": "P1.36",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Backup and uptime expectations; hours people use it",
+   "answerType": "text",
+   "sortOrder": 560
+  },
+  {
+   "code": "P1.37",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Following on from P1.01: for the mobile-first user types, which screens must work well on a phone? Any offline use in the field, camera, GPS or barcode scanning?",
+   "answerType": "multi",
+   "sortOrder": 570,
+   "options": [
+    "Desktop only",
+    "Phones",
+    "Tablets",
+    "Offline use",
+    "Camera",
+    "GPS",
+    "Barcode scanning"
+   ]
+  },
+  {
+   "code": "P1.38",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Languages, currencies, time zones",
+   "answerType": "multi",
+   "sortOrder": 580,
+   "options": [
+    "Several languages",
+    "Several currencies",
+    "Several time zones"
+   ]
+  },
+  {
+   "code": "P1.39",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Hosting, IT and compliance",
+   "text": "Accessibility needs (WCAG for public-facing parts)",
+   "answerType": "yesno",
+   "sortOrder": 590,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "P1.40",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Branding and Pilo",
+   "text": "Product name for the system, logo, colors, font",
+   "answerType": "text",
+   "sortOrder": 600
+  },
+  {
+   "code": "P1.41",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Branding and Pilo",
+   "text": "Keep the assistant as Pilo, or rename it?",
+   "answerType": "text",
+   "sortOrder": 610
+  },
+  {
+   "code": "P1.42",
+   "phase": "DISC",
+   "branch": null,
+   "section": "Branding and Pilo",
+   "text": "Monthly AI usage cap or budget, and is model cost billed through to them?",
+   "answerType": "text",
+   "sortOrder": 620
+  },
+  {
+   "code": "P1.43",
+   "phase": "DISC",
+   "branch": null,
+   "section": "After launch",
+   "text": "Who trains users? Do they want help articles customized?",
+   "answerType": "pick",
+   "sortOrder": 630,
+   "options": [
+    "They do",
+    "We do",
+    "Shared"
+   ]
+  },
+  {
+   "code": "P1.44",
+   "phase": "DISC",
+   "branch": null,
+   "section": "After launch",
+   "text": "Support expectations: response time, channel, hours",
+   "answerType": "text",
+   "sortOrder": 640
+  },
+  {
+   "code": "P1.45",
+   "phase": "DISC",
+   "branch": null,
+   "section": "After launch",
+   "text": "Who owns admin tasks (adding users, changing lookups, settings)?",
+   "answerType": "text",
+   "sortOrder": 650
+  },
+  {
+   "code": "P3.01",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "How does the business make money? Main products or services and roughly what share of revenue each brings",
+   "answerType": "list",
+   "sortOrder": 660
+  },
+  {
+   "code": "P3.02",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "Walk through the life of one customer, from first contact to getting paid. Where does it slow down or leak?",
+   "answerType": "text",
+   "sortOrder": 670
+  },
+  {
+   "code": "P3.03",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "Revenue model: project fees, hourly, recurring contracts, subscriptions, placements, product sales",
+   "answerType": "multi",
+   "sortOrder": 680,
+   "options": [
+    "Project fees",
+    "Hourly",
+    "Recurring contracts",
+    "Subscriptions",
+    "Placements",
+    "Product sales"
+   ]
+  },
+  {
+   "code": "P3.04",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "Busy seasons or cycles the system must cope with",
+   "answerType": "text",
+   "sortOrder": 690
+  },
+  {
+   "code": "P3.05",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "Plans for the next 2-3 years (new locations, services, acquisitions, selling the system)",
+   "answerType": "text",
+   "sortOrder": 700
+  },
+  {
+   "code": "P3.06",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "How the business works",
+   "text": "Who are their competitors, and does this system help them compete (speed, service, price, insight)?",
+   "answerType": "text",
+   "sortOrder": 710
+  },
+  {
+   "code": "P3.07",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Cost of today's process",
+   "text": "Hours per week spent on the manual work this replaces, and by whom (role and rough hourly cost)",
+   "answerType": "list",
+   "sortOrder": 720
+  },
+  {
+   "code": "P3.08",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Cost of today's process",
+   "text": "Money lost today: missed billing, late payments, lost leads, errors, compliance fines",
+   "answerType": "list",
+   "sortOrder": 730
+  },
+  {
+   "code": "P3.09",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Cost of today's process",
+   "text": "Software they pay for now that this replaces, and its yearly cost",
+   "answerType": "list",
+   "sortOrder": 740
+  },
+  {
+   "code": "P3.10",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Cost of today's process",
+   "text": "Growth they can't take on today because of the current process",
+   "answerType": "text",
+   "sortOrder": 750
+  },
+  {
+   "code": "P3.11",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Success and priorities",
+   "text": "Three measurable results that would make this a success (e.g. invoices out in 2 days not 10; 20% more placements per recruiter)",
+   "answerType": "list",
+   "sortOrder": 760
+  },
+  {
+   "code": "P3.12",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Success and priorities",
+   "text": "If budget forces a smaller first phase, what must be in it?",
+   "answerType": "list",
+   "sortOrder": 770
+  },
+  {
+   "code": "P3.13",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Success and priorities",
+   "text": "What would make them stop the project or call it a failure?",
+   "answerType": "text",
+   "sortOrder": 780
+  },
+  {
+   "code": "P3.14",
+   "phase": "BIZ",
+   "branch": null,
+   "section": "Success and priorities",
+   "text": "Who inside will champion it and push adoption?",
+   "answerType": "text",
+   "sortOrder": 790
+  },
+  {
+   "code": "AP.01",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Vendor bills: entered by hand, emailed in, or scanned?",
+   "answerType": "multi",
+   "sortOrder": 800,
+   "options": [
+    "By hand",
+    "Emailed in",
+    "Scanned"
+   ]
+  },
+  {
+   "code": "AP.02",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Approval chain for bills and expenses; amount thresholds?",
+   "answerType": "text",
+   "sortOrder": 810
+  },
+  {
+   "code": "AP.03",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Employee expense reports with receipts? Mileage? Per diem?",
+   "answerType": "text",
+   "sortOrder": 820
+  },
+  {
+   "code": "AP.04",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Expenses rebilled to clients?",
+   "answerType": "yesno",
+   "sortOrder": 830,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "AP.05",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "How are bills paid (check, ACH, card), and is payment made from the system?",
+   "answerType": "multi",
+   "sortOrder": 840,
+   "options": [
+    "Check",
+    "ACH",
+    "Card"
+   ]
+  },
+  {
+   "code": "AP.06",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Purchase orders before bills? Three-way match?",
+   "answerType": "yesno",
+   "sortOrder": 850,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "AP.07",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "1099 tracking for vendors and contractors?",
+   "answerType": "yesno",
+   "sortOrder": 860,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "AP.08",
+   "phase": "BRANCH",
+   "branch": "ap-expenses",
+   "section": null,
+   "text": "Accounting sync for bills and payments",
+   "answerType": "pick",
+   "sortOrder": 870,
+   "options": [
+    "QuickBooks Online",
+    "Xero",
+    "Sage",
+    "Other",
+    "None"
+   ]
+  },
+  {
+   "code": "ATS.01",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Staffing agency (placing with client companies) or in-house recruiting (hiring for themselves)?",
+   "answerType": "pick",
+   "sortOrder": 880,
+   "options": [
+    "Staffing agency",
+    "In-house recruiting"
+   ]
+  },
+  {
+   "code": "ATS.02",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Placement types: direct hire, contract, contract-to-hire, temp, per diem",
+   "answerType": "multi",
+   "sortOrder": 890,
+   "options": [
+    "Direct hire",
+    "Contract",
+    "Contract-to-hire",
+    "Temp",
+    "Per diem"
+   ]
+  },
+  {
+   "code": "ATS.03",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Candidate fields: skills, certifications, licenses, availability, pay expectations, work authorization",
+   "answerType": "list",
+   "sortOrder": 900
+  },
+  {
+   "code": "ATS.04",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Resume parsing needed? Search by skill and keyword?",
+   "answerType": "yesno",
+   "sortOrder": 910,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "ATS.05",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Job order / requisition fields: title, location, pay/bill rate, openings, status",
+   "answerType": "list",
+   "sortOrder": 920
+  },
+  {
+   "code": "ATS.06",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Pipeline stages from applied to placed (screen, submit, interview, offer...)",
+   "answerType": "list",
+   "sortOrder": 930
+  },
+  {
+   "code": "ATS.07",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Job board posting (Indeed, LinkedIn) and applicant intake from a careers page?",
+   "answerType": "text",
+   "sortOrder": 940
+  },
+  {
+   "code": "ATS.08",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Candidate portal: apply, upload documents, sign forms?",
+   "answerType": "yesno",
+   "sortOrder": 950,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "ATS.09",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Onboarding paperwork: I-9, W-4, background checks, drug screens, e-signature?",
+   "answerType": "text",
+   "sortOrder": 960
+  },
+  {
+   "code": "ATS.10",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Do placed workers enter time here, and is it billed to the client?",
+   "answerType": "yesno",
+   "sortOrder": 970,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "ATS.11",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Pay and bill rates, markups, overtime rules",
+   "answerType": "text",
+   "sortOrder": 980
+  },
+  {
+   "code": "ATS.12",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Existing ATS or VMS to sync with (Bullhorn, Avionte, client VMS portals)?",
+   "answerType": "list",
+   "sortOrder": 990
+  },
+  {
+   "code": "ATS.13",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Compliance: EEO/OFCCP reporting, data retention for applicants, consent",
+   "answerType": "text",
+   "sortOrder": 1000
+  },
+  {
+   "code": "ATS.14",
+   "phase": "BRANCH",
+   "branch": "ats",
+   "section": null,
+   "text": "Texting candidates?",
+   "answerType": "yesno",
+   "sortOrder": 1010,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "AR.01",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "How do they bill: hourly from time, fixed fee, milestones, retainers, subscriptions, per unit?",
+   "answerType": "multi",
+   "sortOrder": 1020,
+   "options": [
+    "Hourly from time",
+    "Fixed fee",
+    "Milestones",
+    "Retainers",
+    "Subscriptions",
+    "Per unit"
+   ]
+  },
+  {
+   "code": "AR.02",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Billing frequency and invoice runs (weekly, monthly, on completion)",
+   "answerType": "pick",
+   "sortOrder": 1030,
+   "options": [
+    "Weekly",
+    "Monthly",
+    "On completion",
+    "Mixed"
+   ]
+  },
+  {
+   "code": "AR.03",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Invoice layout: logo, line detail, attached timesheets, terms, PO numbers",
+   "answerType": "text",
+   "sortOrder": 1040
+  },
+  {
+   "code": "AR.04",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Taxes: sales tax, multiple rates, exemptions?",
+   "answerType": "text",
+   "sortOrder": 1050
+  },
+  {
+   "code": "AR.05",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Payments: check, ACH, card online? Card surcharge?",
+   "answerType": "multi",
+   "sortOrder": 1060,
+   "options": [
+    "Check",
+    "ACH",
+    "Card online",
+    "Card surcharge"
+   ]
+  },
+  {
+   "code": "AR.06",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Partial payments, deposits, credit memos, refunds, write-offs",
+   "answerType": "multi",
+   "sortOrder": 1070,
+   "options": [
+    "Partial payments",
+    "Deposits",
+    "Credit memos",
+    "Refunds",
+    "Write-offs"
+   ]
+  },
+  {
+   "code": "AR.07",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Reminders and late fees for overdue invoices",
+   "answerType": "text",
+   "sortOrder": 1080
+  },
+  {
+   "code": "AR.08",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Do clients view and pay invoices in a portal?",
+   "answerType": "yesno",
+   "sortOrder": 1090,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "AR.09",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Accounting system of record (QuickBooks Online, Xero, Sage)? Push invoices, payments, or both?",
+   "answerType": "pick",
+   "sortOrder": 1100,
+   "options": [
+    "QuickBooks Online",
+    "Xero",
+    "Sage",
+    "Other",
+    "None"
+   ]
+  },
+  {
+   "code": "AR.10",
+   "phase": "BRANCH",
+   "branch": "billing-ar",
+   "section": null,
+   "text": "Multiple currencies or entities invoicing separately?",
+   "answerType": "yesno",
+   "sortOrder": 1110,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "PORTAL.01",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "Who signs in from outside (customers, vendors, candidates, contractors), and how many?",
+   "answerType": "list",
+   "sortOrder": 1120
+  },
+  {
+   "code": "PORTAL.02",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "What can they see (their invoices, projects, tickets, documents) and do (pay, upload, approve, submit time)?",
+   "answerType": "list",
+   "sortOrder": 1130
+  },
+  {
+   "code": "PORTAL.03",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "Self sign-up, or invited only?",
+   "answerType": "pick",
+   "sortOrder": 1140,
+   "options": [
+    "Self sign-up",
+    "Invited only"
+   ]
+  },
+  {
+   "code": "PORTAL.04",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "Separate look and web address from the staff app?",
+   "answerType": "yesno",
+   "sortOrder": 1150,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "PORTAL.05",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "Several users per customer company with their own roles?",
+   "answerType": "yesno",
+   "sortOrder": 1160,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "PORTAL.06",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "E-signature or form completion?",
+   "answerType": "yesno",
+   "sortOrder": 1170,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "PORTAL.07",
+   "phase": "BRANCH",
+   "branch": "client-portal",
+   "section": null,
+   "text": "Mobile use expected?",
+   "answerType": "yesno",
+   "sortOrder": 1180,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "CRM.01",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "What do they call a client (account, customer, company, patient, member)? Are some clients individuals, not companies?",
+   "answerType": "text",
+   "sortOrder": 1190
+  },
+  {
+   "code": "CRM.02",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Client fields beyond name, address, phone, website, industry, owner, status",
+   "answerType": "list",
+   "sortOrder": 1200
+  },
+  {
+   "code": "CRM.03",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Client statuses or types (prospect, active, inactive, VIP...)",
+   "answerType": "list",
+   "sortOrder": 1210
+  },
+  {
+   "code": "CRM.04",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Contacts: can one contact belong to several clients? Contact roles (billing, decision maker)?",
+   "answerType": "text",
+   "sortOrder": 1220
+  },
+  {
+   "code": "CRM.05",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Parent/child accounts or groups of clients?",
+   "answerType": "yesno",
+   "sortOrder": 1230,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "CRM.06",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Is every client assigned an owner or account manager? Territories?",
+   "answerType": "text",
+   "sortOrder": 1240
+  },
+  {
+   "code": "CRM.07",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Do they track work per client as projects or jobs? Phases, budgets, due dates?",
+   "answerType": "text",
+   "sortOrder": 1250
+  },
+  {
+   "code": "CRM.08",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Tasks: assigned to people, with due dates, recurring, checklists?",
+   "answerType": "text",
+   "sortOrder": 1260
+  },
+  {
+   "code": "CRM.09",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Activity logging: calls, meetings, emails. Must email sync automatically (Outlook / Gmail)?",
+   "answerType": "pick",
+   "sortOrder": 1270,
+   "options": [
+    "Manual logging",
+    "Auto sync with Outlook",
+    "Auto sync with Gmail",
+    "Not needed"
+   ]
+  },
+  {
+   "code": "CRM.10",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Calendar or scheduling needs?",
+   "answerType": "text",
+   "sortOrder": 1280
+  },
+  {
+   "code": "CRM.11",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Duplicate checking or merge rules?",
+   "answerType": "text",
+   "sortOrder": 1290
+  },
+  {
+   "code": "CRM.12",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "Mass email or marketing lists? (Usually better left to Mailchimp etc. via integration.)",
+   "answerType": "yesno",
+   "sortOrder": 1300,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "CRM.13",
+   "phase": "BRANCH",
+   "branch": "crm",
+   "section": null,
+   "text": "How many clients and contacts to import, and from where?",
+   "answerType": "number",
+   "sortOrder": 1310
+  },
+  {
+   "code": "INT.01",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "System name and version; cloud or on-prem",
+   "answerType": "text",
+   "sortOrder": 1320
+  },
+  {
+   "code": "INT.02",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Does it have an API? Docs link? Sandbox account available?",
+   "answerType": "text",
+   "sortOrder": 1330
+  },
+  {
+   "code": "INT.03",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Direction: pull into ours, push out, or both. Which system wins on conflict?",
+   "answerType": "pick",
+   "sortOrder": 1340,
+   "options": [
+    "Pull in",
+    "Push out",
+    "Both"
+   ]
+  },
+  {
+   "code": "INT.04",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Which records and fields move?",
+   "answerType": "list",
+   "sortOrder": 1350
+  },
+  {
+   "code": "INT.05",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "How fresh must data be: real-time, hourly, nightly?",
+   "answerType": "pick",
+   "sortOrder": 1360,
+   "options": [
+    "Real-time",
+    "Hourly",
+    "Nightly"
+   ]
+  },
+  {
+   "code": "INT.06",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Volume per day",
+   "answerType": "number",
+   "sortOrder": 1370
+  },
+  {
+   "code": "INT.07",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Who owns the account and credentials, and can we get our own API key?",
+   "answerType": "text",
+   "sortOrder": 1380
+  },
+  {
+   "code": "INT.08",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "What happens today when the sync fails, and who should be alerted?",
+   "answerType": "text",
+   "sortOrder": 1390
+  },
+  {
+   "code": "INT.09",
+   "phase": "BRANCH",
+   "branch": "integration",
+   "section": null,
+   "text": "Pure automation with no UI (e.g. \"when X happens in A, do Y in B\")? Describe each trigger and action.",
+   "answerType": "list",
+   "sortOrder": 1400
+  },
+  {
+   "code": "SAAS.01",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Who are their subscribers and roughly how many in year one and three?",
+   "answerType": "text",
+   "sortOrder": 1410
+  },
+  {
+   "code": "SAAS.02",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Self-serve sign-up or sales-led onboarding with approval?",
+   "answerType": "pick",
+   "sortOrder": 1420,
+   "options": [
+    "Self-serve",
+    "Sales-led with approval"
+   ]
+  },
+  {
+   "code": "SAAS.03",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Pricing model: per seat, per tier, usage-based, setup fee",
+   "answerType": "multi",
+   "sortOrder": 1430,
+   "options": [
+    "Per seat",
+    "Per tier",
+    "Usage-based",
+    "Setup fee"
+   ]
+  },
+  {
+   "code": "SAAS.04",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Payment collection from subscribers (card on file, invoice)",
+   "answerType": "pick",
+   "sortOrder": 1440,
+   "options": [
+    "Card on file",
+    "Invoice"
+   ]
+  },
+  {
+   "code": "SAAS.05",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Free trial, plan changes, cancellations, dunning",
+   "answerType": "multi",
+   "sortOrder": 1450,
+   "options": [
+    "Free trial",
+    "Plan changes",
+    "Cancellations",
+    "Dunning"
+   ]
+  },
+  {
+   "code": "SAAS.06",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Per-subscriber branding or custom domains?",
+   "answerType": "yesno",
+   "sortOrder": 1460,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SAAS.07",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Their staff need a back office to support subscribers? Impersonation allowed?",
+   "answerType": "yesno",
+   "sortOrder": 1470,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SAAS.08",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Marketing site with pricing and sign-up",
+   "answerType": "yesno",
+   "sortOrder": 1480,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SAAS.09",
+   "phase": "BRANCH",
+   "branch": "saas",
+   "section": null,
+   "text": "Who owns the code and IP? (Template stays our pre-existing IP, licensed.)",
+   "answerType": "text",
+   "sortOrder": 1490
+  },
+  {
+   "code": "SALES.01",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Where do leads come from (website form, referrals, purchased lists, events)?",
+   "answerType": "multi",
+   "sortOrder": 1500,
+   "options": [
+    "Website form",
+    "Referrals",
+    "Purchased lists",
+    "Events"
+   ]
+  },
+  {
+   "code": "SALES.02",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Lead fields and qualification rules; when does a lead become a client?",
+   "answerType": "text",
+   "sortOrder": 1510
+  },
+  {
+   "code": "SALES.03",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Pipeline stages and win probability per stage",
+   "answerType": "list",
+   "sortOrder": 1520
+  },
+  {
+   "code": "SALES.04",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Deal fields: value, close date, products/services, recurring vs one-time",
+   "answerType": "list",
+   "sortOrder": 1530
+  },
+  {
+   "code": "SALES.05",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Several pipelines (by product, region, new vs renewal)?",
+   "answerType": "yesno",
+   "sortOrder": 1540,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SALES.06",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Quotes or proposals generated from a deal? Line items, discounts, approval?",
+   "answerType": "text",
+   "sortOrder": 1550
+  },
+  {
+   "code": "SALES.07",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Commissions or quotas tracked?",
+   "answerType": "yesno",
+   "sortOrder": 1560,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SALES.08",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Forecast and pipeline reports they need",
+   "answerType": "list",
+   "sortOrder": 1570
+  },
+  {
+   "code": "SALES.09",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Round-robin or rules for assigning leads",
+   "answerType": "text",
+   "sortOrder": 1580
+  },
+  {
+   "code": "SALES.10",
+   "phase": "BRANCH",
+   "branch": "sales-pipeline",
+   "section": null,
+   "text": "Does a won deal kick off a project, an invoice, or onboarding?",
+   "answerType": "text",
+   "sortOrder": 1590
+  },
+  {
+   "code": "SUP.01",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Who raises tickets: staff, their customers, both? Through a portal, email, phone?",
+   "answerType": "multi",
+   "sortOrder": 1600,
+   "options": [
+    "Staff",
+    "Their customers",
+    "Portal",
+    "Email",
+    "Phone"
+   ]
+  },
+  {
+   "code": "SUP.02",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Ticket categories, priorities, statuses",
+   "answerType": "list",
+   "sortOrder": 1610
+  },
+  {
+   "code": "SUP.03",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Assignment rules and queues / teams",
+   "answerType": "text",
+   "sortOrder": 1620
+  },
+  {
+   "code": "SUP.04",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "SLAs: response and resolution targets, business hours, escalation",
+   "answerType": "text",
+   "sortOrder": 1630
+  },
+  {
+   "code": "SUP.05",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Email to ticket (support@ creates tickets, replies thread back)?",
+   "answerType": "yesno",
+   "sortOrder": 1640,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SUP.06",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Knowledge base for customers or staff?",
+   "answerType": "pick",
+   "sortOrder": 1650,
+   "options": [
+    "For customers",
+    "For staff",
+    "Both",
+    "No"
+   ]
+  },
+  {
+   "code": "SUP.07",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Satisfaction surveys after close?",
+   "answerType": "yesno",
+   "sortOrder": 1660,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "SUP.08",
+   "phase": "BRANCH",
+   "branch": "support",
+   "section": null,
+   "text": "Time on tickets billed?",
+   "answerType": "yesno",
+   "sortOrder": 1670,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "TIME.01",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Who enters time (employees, contractors, placed workers, clients' staff)?",
+   "answerType": "multi",
+   "sortOrder": 1680,
+   "options": [
+    "Employees",
+    "Contractors",
+    "Placed workers",
+    "Clients' staff"
+   ]
+  },
+  {
+   "code": "TIME.02",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Against what: client, project, task, job, activity code?",
+   "answerType": "multi",
+   "sortOrder": 1690,
+   "options": [
+    "Client",
+    "Project",
+    "Task",
+    "Job",
+    "Activity code"
+   ]
+  },
+  {
+   "code": "TIME.03",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Hours and minutes, start/stop timer, or clock in/out? Rounding rules?",
+   "answerType": "pick",
+   "sortOrder": 1700,
+   "options": [
+    "Hours and minutes",
+    "Start/stop timer",
+    "Clock in/out"
+   ]
+  },
+  {
+   "code": "TIME.04",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Weekly timesheet approval? By whom? Can approved time be reopened?",
+   "answerType": "text",
+   "sortOrder": 1710
+  },
+  {
+   "code": "TIME.05",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Billable vs non-billable, and rates per person, role, client or project?",
+   "answerType": "text",
+   "sortOrder": 1720
+  },
+  {
+   "code": "TIME.06",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Overtime, shift differentials, holidays, PTO tracking?",
+   "answerType": "multi",
+   "sortOrder": 1730,
+   "options": [
+    "Overtime",
+    "Shift differentials",
+    "Holidays",
+    "PTO"
+   ]
+  },
+  {
+   "code": "TIME.07",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Mobile entry or GPS / location capture?",
+   "answerType": "multi",
+   "sortOrder": 1740,
+   "options": [
+    "Mobile entry",
+    "GPS / location"
+   ]
+  },
+  {
+   "code": "TIME.08",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Budgets: hours or dollars per project, with alerts?",
+   "answerType": "yesno",
+   "sortOrder": 1750,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "TIME.09",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Payroll export (ADP, Gusto, Paychex)?",
+   "answerType": "list",
+   "sortOrder": 1760
+  },
+  {
+   "code": "TIME.10",
+   "phase": "BRANCH",
+   "branch": "time",
+   "section": null,
+   "text": "Does approved time flow into invoices?",
+   "answerType": "yesno",
+   "sortOrder": 1770,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "WEB.01",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Existing site and domain? Who hosts the domain and email?",
+   "answerType": "text",
+   "sortOrder": 1780
+  },
+  {
+   "code": "WEB.02",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Which theme fits best, and two or three sites they like the look of",
+   "answerType": "pick",
+   "sortOrder": 1790,
+   "options": [
+    "Professional services",
+    "Trades and home services",
+    "Health and wellness",
+    "Product / SaaS",
+    "Hospitality / local"
+   ]
+  },
+  {
+   "code": "WEB.03",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Pages needed (home, services, about, team, case studies, pricing, blog, careers, contact)",
+   "answerType": "multi",
+   "sortOrder": 1800,
+   "options": [
+    "Home",
+    "Services",
+    "About",
+    "Team",
+    "Case studies",
+    "Pricing",
+    "Blog",
+    "Careers",
+    "Contact"
+   ]
+  },
+  {
+   "code": "WEB.04",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Who writes the copy and supplies photos? Need copywriting help?",
+   "answerType": "pick",
+   "sortOrder": 1810,
+   "options": [
+    "They do",
+    "We do",
+    "Shared"
+   ]
+  },
+  {
+   "code": "WEB.05",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Forms: contact, quote request, booking, job application. Where do submissions go?",
+   "answerType": "multi",
+   "sortOrder": 1820,
+   "options": [
+    "Contact",
+    "Quote request",
+    "Booking",
+    "Job application"
+   ]
+  },
+  {
+   "code": "WEB.06",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Online booking, payments, or store?",
+   "answerType": "multi",
+   "sortOrder": 1830,
+   "options": [
+    "Online booking",
+    "Payments",
+    "Store"
+   ]
+  },
+  {
+   "code": "WEB.07",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Blog or news they'll update themselves?",
+   "answerType": "yesno",
+   "sortOrder": 1840,
+   "options": [
+    "Yes",
+    "No",
+    "Not sure"
+   ]
+  },
+  {
+   "code": "WEB.08",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "SEO priorities, local listings, analytics",
+   "answerType": "text",
+   "sortOrder": 1850
+  },
+  {
+   "code": "WEB.09",
+   "phase": "BRANCH",
+   "branch": "website",
+   "section": null,
+   "text": "Languages and accessibility requirements",
+   "answerType": "text",
+   "sortOrder": 1860
+  }
+ ]
+}

@@ -61,6 +61,16 @@ BEGIN
     JOIN #c ON #c.Id = n.ClientId
     WHERE m.TenantId = @TenantId;
     DELETE n FROM crm.ClientNote AS n JOIN #c ON #c.Id = n.ClientId WHERE n.TenantId = @TenantId;
+    -- handoff 27: a scoping intake someone opened on a sample client
+    DELETE a FROM scope.Answer AS a
+    JOIN scope.Intake AS i ON i.TenantId = a.TenantId AND i.Id = a.IntakeId
+    JOIN #c ON #c.Id = i.ClientId
+    WHERE a.TenantId = @TenantId;
+    DELETE d FROM scope.Draft AS d
+    JOIN scope.Intake AS i ON i.TenantId = d.TenantId AND i.Id = d.IntakeId
+    JOIN #c ON #c.Id = i.ClientId
+    WHERE d.TenantId = @TenantId;
+    DELETE i FROM scope.Intake AS i JOIN #c ON #c.Id = i.ClientId WHERE i.TenantId = @TenantId;
     DELETE r FROM crm.ClientBillingProfileRecipient AS r JOIN #c ON #c.Id = r.ClientId WHERE r.TenantId = @TenantId;
     DELETE b FROM crm.ClientBillingProfile AS b JOIN #c ON #c.Id = b.ClientId WHERE b.TenantId = @TenantId;
 

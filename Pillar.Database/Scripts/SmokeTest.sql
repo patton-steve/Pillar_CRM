@@ -19,6 +19,7 @@ Walks one tenant through the billing path end to end:
   -> Ask Pilo: permissions, search allowance, usage log with prompts, saved report SQL/parameters/runs, rpt views and catalog, help by screen.
   -> payment methods (Zelle, Debit Card, Credit Card) and the card processing fee line: added, kept out of the platform fee, waived.
   -> billing configuration: plan editor and versions, scheduled overrides, tenant contract, one-time charges, fee cap per head, calculator.
+  -> client scoping: question bank, intake, answers, fit and pricing, Pilo draft versions, rpt.ScopeIntake, isolation from another tenant.
 Step 1 signs up the way the app does since handoff 22: terms accepted, email verified, application sent, then approved by Pillar.
 Every step asserts its result and THROWs on the first failure. Everything runs in one transaction that is
 rolled back at the end, so the database is left as it was. Set @Keep = 1 to commit and inspect the rows.
@@ -1395,9 +1396,9 @@ IF NOT EXISTS (SELECT 1 FROM rpt.Client WHERE ClientId = @ClientId)
 SELECT TOP (0) * FROM rpt.Expense; SELECT TOP (0) * FROM rpt.InvoiceLine; SELECT TOP (0) * FROM rpt.Payment;
 SELECT TOP (0) * FROM rpt.ArAging; SELECT TOP (0) * FROM rpt.Bill; SELECT TOP (0) * FROM rpt.BillPayment; SELECT TOP (0) * FROM rpt.ApAging;
 INSERT INTO @Catalog EXEC admin.usp_PiloCatalog;
-IF (SELECT COUNT(DISTINCT ViewName) FROM @Catalog) <> 12
+IF (SELECT COUNT(DISTINCT ViewName) FROM @Catalog) <> 13
    OR EXISTS (SELECT 1 FROM @Catalog WHERE NULLIF(ColumnDescription, N'') IS NULL OR NULLIF(ViewDescription, N'') IS NULL)
-    THROW 59161, N'The Pilo catalog should list the 12 rpt views with a description on every view and column.', 1;
+    THROW 59161, N'The Pilo catalog should list the 13 rpt views with a description on every view and column.', 1;
 
 -- Pilo Help: articles tagged by screen
 EXEC sp_set_session_context N'IsPlatformAdmin', 1;
@@ -1540,6 +1541,110 @@ IF NOT EXISTS (SELECT 1 FROM @Calc WHERE PlanCode = 'ENTERPRISE' AND FeeBeforeCa
 EXEC admin.usp_TenantBilling_Projection @TenantId = @TenantId;   -- runs; its numbers depend on the day of the month
 EXEC sp_set_session_context N'IsPlatformAdmin', NULL;
 PRINT 'ok 29 plan editor (private plan, scheduled and cancelled price), scheduled override, contract discount and committed seats, one-time charge, fee cap per head, calculator';
+
+------------------------------------------------------------------ 30. Client scoping: questions, intake, answers, fit and pricing, a Pilo draft, rpt view, tenant isolation
+-- Error paths (unknown codes, stale RowVer, bad overrides) are covered by the API tests: a THROW here would doom the transaction.
+DECLARE @ScIntake INT, @ScRowVer BINARY(8), @ScGen BIGINT, @ScVersion INT, @ScDraft INT, @ScOther INT, @ScOtherUser INT,
+        @ScOtherEmail NVARCHAR(254) = CONCAT(N'owner2+', NEWID(), N'@smoke.test'), @ScSeen INT;
+DECLARE @ScSave TABLE (RowVer BINARY(8), ModifiedAt DATETIME2(0));
+
+-- the question bank reached the new tenant at sign-up; the owner holds the three scoping permissions
+IF (SELECT COUNT(*) FROM scope.Question WHERE TenantId = @TenantId AND IsActive = 1)
+   <> (SELECT COUNT(*) FROM scope.DefaultQuestion WHERE IsActive = 1)
+   OR (SELECT COUNT(*) FROM scope.DefaultQuestion WHERE IsActive = 1) < 186
+   OR NOT EXISTS (SELECT 1 FROM scope.Question WHERE TenantId = @TenantId AND Code = 'P0.12' AND AnswerType = 'multi'
+                  AND JSON_VALUE(OptionsJson, '$[2]') = N'Recruiting / ATS' AND Text LIKE N'%' + NCHAR(183) + N'%')
+   OR (SELECT COUNT(*) FROM lkp.SystemCode WHERE LookupName = 'ScopeBranch') <> 11
+    THROW 59175, N'Sign-up should copy the 186-question scoping bank to the tenant, with P0.12''s options and middle dots.', 1;
+IF (SELECT COUNT(*) FROM sec.fn_UserPermissions(@TenantId, @UserId) WHERE PermissionCode LIKE 'scope.%') <> 3
+   OR (SELECT COUNT(*) FROM sec.DefaultRolePermission WHERE RoleCode = 'ADMIN' AND PermissionCode LIKE 'scope.%') <> 3
+    THROW 59175, N'The owner and the Admin role should hold scope.view, scope.edit and scope.draft.', 1;
+
+-- the first open creates the intake in Inquiry; answers save in one batch (multi as a JSON array, blanks dropped, last wins)
+EXEC scope.usp_Intake_Get @ClientId = @ClientId;
+SELECT @ScIntake = Id, @ScRowVer = RowVer FROM scope.Intake
+WHERE TenantId = @TenantId AND ClientId = @ClientId AND StageCode = 'INQUIRY' AND SupportTierCode = 'STANDARD' AND ContingencyPct = 20;
+IF @ScIntake IS NULL OR EXISTS (SELECT 1 FROM scope.Answer WHERE TenantId = @TenantId AND IntakeId = @ScIntake)
+    THROW 59176, N'Opening the Scoping tab should create an Inquiry intake with no answers.', 1;
+EXEC scope.usp_Answer_Upsert @ClientId = @ClientId, @AnswersJson = N'[
+    {"code": "P0.01", "value": "Ridgeline Staffing LLC", "notes": null},
+    {"code": "P0.12", "value": "[\"Recruiting / ATS\", \"Time entry\", \"Billing / invoicing\"]", "notes": "Placements first"},
+    {"code": "P0.20", "value": "A mix", "notes": null},
+    {"code": "P1.09", "value": "No", "notes": null},
+    {"code": "P1.31", "value": "   ", "notes": null},
+    {"code": "P0.10", "value": "[]", "notes": null},
+    {"code": "P0.01", "value": "Ridgeline Staffing", "notes": null}]';
+IF (SELECT COUNT(*) FROM scope.Answer WHERE TenantId = @TenantId AND IntakeId = @ScIntake) <> 4
+   OR NOT EXISTS (SELECT 1 FROM scope.Answer AS a JOIN scope.Question AS q ON q.TenantId = a.TenantId AND q.Id = a.QuestionId
+                  WHERE a.IntakeId = @ScIntake AND q.Code = 'P0.01' AND a.ValueText = N'Ridgeline Staffing')
+   OR NOT EXISTS (SELECT 1 FROM scope.Answer AS a JOIN scope.Question AS q ON q.TenantId = a.TenantId AND q.Id = a.QuestionId
+                  WHERE a.IntakeId = @ScIntake AND q.Code = 'P0.12'
+                    AND CASE WHEN ISJSON(a.ValueText) = 1 THEN JSON_VALUE(a.ValueText, '$[0]') END = N'Recruiting / ATS'
+                    AND a.Notes = N'Placements first' AND a.ModifiedBy = @UserId)
+    THROW 59177, N'Answers should upsert by code: 4 rows, the last P0.01 kept, the blank P1.31 and empty P0.10 skipped.', 1;
+-- clearing a value and its notes removes the row; notes alone keep it
+EXEC scope.usp_Answer_Upsert @ClientId = @ClientId, @AnswersJson = N'[{"code": "P1.09", "value": "", "notes": ""},
+    {"code": "P0.20", "value": null, "notes": "Field techs on phones"}]';
+IF (SELECT COUNT(*) FROM scope.Answer WHERE TenantId = @TenantId AND IntakeId = @ScIntake) <> 3
+   OR (SELECT COUNT(*) FROM scope.Answer WHERE TenantId = @TenantId AND IntakeId = @ScIntake AND ValueText IS NOT NULL) <> 2
+    THROW 59177, N'Clearing P1.09 should drop its row; P0.20 keeps a row for its notes but counts as unanswered.', 1;
+
+-- header: fit 2+2+1+2+1 = 8, pricing, branch overrides; saving bumps the RowVer, and answer saves don't
+INSERT INTO @ScSave EXEC scope.usp_Intake_Save @ClientId = @ClientId, @RowVer = @ScRowVer, @StageCode = 'DISCOVERY',
+     @FitTemplate = 2, @FitBudget = 2, @FitDecisionMaker = 1, @FitTimeline = 2, @FitOngoing = 1,
+     @BranchOverrideJson = N'{"integration": true, "time": false}', @DayRate = 1000, @ContingencyPct = 20,
+     @HostingCode = 'HOSTED_BY_US', @SupportTierCode = 'STANDARD', @SupportMonthly = 1500, @PricingNotes = N'Smoke pricing';
+EXEC scope.usp_Answer_Upsert @ClientId = @ClientId, @AnswersJson = N'[{"code": "P1.31", "value": "Yes"}]';
+IF NOT EXISTS (SELECT 1 FROM scope.Intake AS i JOIN @ScSave AS v ON v.RowVer = i.RowVer
+               WHERE i.Id = @ScIntake AND i.RowVer <> @ScRowVer AND i.StageCode = 'DISCOVERY' AND i.FitDecisionMaker = 1
+                 AND i.DayRate = 1000 AND i.SupportMonthly = 1500 AND i.HostingCode = 'HOSTED_BY_US' AND i.ModifiedBy = @UserId
+                 AND JSON_VALUE(i.BranchOverrideJson, '$.integration') = 'true')
+    THROW 59178, N'The header should save (Discovery, fit, pricing, overrides) and return the new RowVer; answers leave it alone.', 1;
+EXEC scope.usp_Intake_Get @ClientId = @ClientId;
+EXEC scope.usp_Question_List;
+
+-- a Pilo draft: logged as SCOPE (never counted toward the report allowance), saved as version 1, moves the intake to Proposal
+EXEC ai.usp_Generation_Log @Feature = 'SCOPE', @Model = 'smoke-model', @InputTokens = 9000, @OutputTokens = 4000, @CostUsd = 0.116,
+     @CountsTowardQuota = 1, @Prompt = N'Scope draft: smoke', @Outcome = 'OK', @GenerationId = @ScGen OUTPUT;
+EXEC scope.usp_Draft_Add @ClientId = @ClientId, @GenerationId = @ScGen, @Version = @ScVersion OUTPUT, @DraftId = @ScDraft OUTPUT,
+     @ScopeJson = N'{"title": "Ridgeline Staffing placement platform", "summary": "s", "totalWeeks": 11.5,
+                    "estimate": {"buildDays": 30, "fixedDays": 8, "pmDays": 5, "contingencyDays": 6, "totalDays": 49,
+                                 "implementationFee": 49000, "supportTier": "Standard", "supportMonthly": 1500}}';
+EXEC scope.usp_Draft_Add @ClientId = @ClientId, @ScopeJson = N'{"title": "v2", "estimate": {"totalDays": 1.2e1, "implementationFee": null}}',
+     @Version = @ScVersion OUTPUT;
+IF @ScVersion <> 2
+   OR NOT EXISTS (SELECT 1 FROM ai.Generation WHERE Id = @ScGen AND Feature = 'SCOPE' AND CountsTowardQuota = 0)
+   OR NOT EXISTS (SELECT 1 FROM scope.Draft WHERE Id = @ScDraft AND Version = 1 AND GenerationId = @ScGen AND ImplementationFee = 49000
+                  AND TotalDays = 49 AND TotalWeeks = 11.5)
+   OR NOT EXISTS (SELECT 1 FROM scope.Draft WHERE IntakeId = @ScIntake AND Version = 2 AND ImplementationFee IS NULL AND TotalDays = 12)
+   OR NOT EXISTS (SELECT 1 FROM scope.Intake WHERE Id = @ScIntake AND StageCode = 'PROPOSAL')
+    THROW 59179, N'Drafts should number 1 and 2, copy fee/days/weeks, log SCOPE without counting it, and move the intake to Proposal.', 1;
+EXEC scope.usp_Draft_List @ClientId = @ClientId;
+EXEC scope.usp_Draft_Get @ClientId = @ClientId, @Version = 1;
+EXEC scope.usp_Intake_List @StageCode = 'PROPOSAL';
+-- Ask Pilo's view: the prospect in Proposal with the latest draft (version 2, no fee)
+IF NOT EXISTS (SELECT 1 FROM rpt.ScopeIntake WHERE ClientId = @ClientId AND StageCode = 'PROPOSAL' AND Stage = N'Proposal' AND FitTotal = 8
+               AND AnsweredCount = 3 AND DraftCount = 2 AND LatestDraftVersion = 2 AND TotalDays = 12 AND ImplementationFee IS NULL)
+    THROW 59179, N'rpt.ScopeIntake should show the client in Proposal with fit 8, 3 answers and the latest draft.', 1;
+
+-- tenant isolation: a second tenant's owner sees none of the first tenant's scoping rows, nor its question bank
+EXEC sp_set_session_context N'IsPlatformAdmin', 1;
+EXEC admin.usp_Tenant_SignUp @TenantName = N'Smoke Scoping Other Tenant', @OwnerEmail = @ScOtherEmail, @OwnerFirstName = N'Other',
+     @PasswordHash = '$2b$12$smoke.test.hash.not.a.real.bcrypt.value.........', @TermsDocumentId = @TosId,
+     @TenantId = @ScOther OUTPUT, @AppUserId = @ScOtherUser OUTPUT;
+EXEC sp_set_session_context N'IsPlatformAdmin', NULL;
+EXEC sp_set_session_context N'TenantId', @ScOther;
+EXEC sp_set_session_context N'UserId', @ScOtherUser;
+SELECT @ScSeen = (SELECT COUNT(*) FROM scope.Intake) + (SELECT COUNT(*) FROM scope.Answer) + (SELECT COUNT(*) FROM scope.Draft)
+               + (SELECT COUNT(*) FROM scope.Question WHERE TenantId = @TenantId) + (SELECT COUNT(*) FROM rpt.ScopeIntake)
+               + (SELECT COUNT(*) FROM crm.Client WHERE Id = @ClientId);
+IF @ScSeen <> 0 OR (SELECT COUNT(*) FROM scope.Question) < 186
+    THROW 59180, N'Another tenant should see only its own question bank and none of the first tenant''s scoping rows.', 1;
+EXEC sp_set_session_context N'TenantId', @TenantId;
+EXEC sp_set_session_context N'UserId', @UserId;
+IF (SELECT COUNT(*) FROM scope.Question WHERE TenantId = @ScOther) <> 0
+    THROW 59180, N'The first tenant should not see the second tenant''s question bank.', 1;
+PRINT 'ok 30 scoping: question bank seeded, intake on first open, batch answers, fit and pricing with RowVer, SCOPE draft versions to Proposal, rpt.ScopeIntake, tenant isolation';
 
 ------------------------------------------------------------------ Done
 IF @Keep = 1 COMMIT; ELSE ROLLBACK;

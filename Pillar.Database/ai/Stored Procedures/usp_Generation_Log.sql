@@ -2,7 +2,7 @@
 -- reaches 80% of the month's allowance, or all of it, billing.manage holders get PILO_USAGE_NEAR_LIMIT.
 -- A RECEIPT read counts toward the allowance only when Pilo.ReceiptsCountTowardQuota is on (off by default: fair use, like Polish).
 -- Handoff 24: @Prompt and @Outcome (OK, DECLINED, INVALID_SQL, ERROR). A call that failed, or whose outcome isn't OK, never
--- counts toward the allowance, whatever the API passes.
+-- counts toward the allowance, whatever the API passes. Handoff 27: neither does a SCOPE call (a client scope draft).
 CREATE PROCEDURE ai.usp_Generation_Log
     @Feature            VARCHAR(15),
     @Model              VARCHAR(100),
@@ -26,7 +26,7 @@ BEGIN
 
     IF @Feature = 'RECEIPT'
         SELECT @CountsTowardQuota = ISNULL(TRY_CONVERT(BIT, Value), 0) FROM admin.fn_Setting(@TenantId, NULL, 'Pilo.ReceiptsCountTowardQuota');
-    IF @Succeeded = 0 OR ISNULL(@Outcome, 'OK') <> 'OK' SET @CountsTowardQuota = 0;
+    IF @Succeeded = 0 OR ISNULL(@Outcome, 'OK') <> 'OK' OR @Feature = 'SCOPE' SET @CountsTowardQuota = 0;
 
     INSERT INTO ai.Generation (TenantId, AppUserId, Feature, Model, InputTokens, OutputTokens, CostUsd, CountsTowardQuota, Succeeded,
                                SavedReportId, Prompt, Outcome)

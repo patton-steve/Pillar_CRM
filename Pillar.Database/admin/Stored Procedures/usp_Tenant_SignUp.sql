@@ -56,6 +56,7 @@ BEGIN
     EXEC ar.usp_SeedTenantInvoiceLayouts @TenantId = @TenantId;
     EXEC admin.usp_SeedTenantEmailTemplates @TenantId = @TenantId;
     EXEC sec.usp_SeedTenantRoles @TenantId = @TenantId;
+    EXEC scope.usp_SyncTenantQuestions @TenantId = @TenantId;      -- handoff 27: the scoping question bank
 
     INSERT INTO sec.AppUser (TenantId, Email, FirstName, LastName, RoleId, CanLogin, Status)
     SELECT @TenantId, @OwnerEmail, @OwnerFirstName, @OwnerLastName, r.Id, 1, 'ACTIVE'
