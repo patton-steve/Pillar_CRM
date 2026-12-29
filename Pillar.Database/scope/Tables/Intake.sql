@@ -38,11 +38,12 @@ CREATE TABLE scope.Intake
     CONSTRAINT FK_Intake_ModifiedBy FOREIGN KEY (TenantId, ModifiedBy) REFERENCES sec.AppUser (TenantId, Id),
     CONSTRAINT CK_Intake_Stage CHECK (StageCode = 'INQUIRY' OR StageCode = 'DISCOVERY' OR StageCode = 'PROPOSAL'
         OR StageCode = 'WON' OR StageCode = 'LOST'),
-    CONSTRAINT CK_Intake_Fit CHECK (ISNULL(FitTemplate, 0) <= 2 AND ISNULL(FitBudget, 0) <= 2 AND ISNULL(FitDecisionMaker, 0) <= 2
-        AND ISNULL(FitTimeline, 0) <= 2 AND ISNULL(FitOngoing, 0) <= 2),
+    CONSTRAINT CK_Intake_Fit CHECK ((FitTemplate IS NULL OR FitTemplate <= 2) AND (FitBudget IS NULL OR FitBudget <= 2)
+        AND (FitDecisionMaker IS NULL OR FitDecisionMaker <= 2) AND (FitTimeline IS NULL OR FitTimeline <= 2)
+        AND (FitOngoing IS NULL OR FitOngoing <= 2)),
     CONSTRAINT CK_Intake_BranchOverrideJson CHECK (BranchOverrideJson IS NULL OR ISJSON(BranchOverrideJson) = 1),
-    CONSTRAINT CK_Intake_Pricing CHECK (ISNULL(DayRate, 0) >= 0 AND ISNULL(SupportMonthly, 0) >= 0
-        AND ISNULL(ContingencyPct, 0) BETWEEN 0 AND 100)
+    CONSTRAINT CK_Intake_Pricing CHECK ((DayRate IS NULL OR DayRate >= 0) AND (SupportMonthly IS NULL OR SupportMonthly >= 0)
+        AND (ContingencyPct IS NULL OR (ContingencyPct >= 0 AND ContingencyPct <= 100)))
 );
 GO
 CREATE NONCLUSTERED INDEX IX_Intake_Stage ON scope.Intake (TenantId, StageCode);

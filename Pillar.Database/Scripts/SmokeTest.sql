@@ -1646,6 +1646,31 @@ IF (SELECT COUNT(*) FROM scope.Question WHERE TenantId = @ScOther) <> 0
     THROW 59180, N'The first tenant should not see the second tenant''s question bank.', 1;
 PRINT 'ok 30 scoping: question bank seeded, intake on first open, batch answers, fit and pricing with RowVer, SCOPE draft versions to Proposal, rpt.ScopeIntake, tenant isolation';
 
+------------------------------------------------------------------ 31. Starting numbers (handoff 28)
+-- task keys share one counter across prefixes; Settings sets where it and the invoice number start.
+-- Lowering below a used number (52806) is left to the API tests: a THROW here would doom the transaction.
+DECLARE @NsSeq TABLE (SequenceKey VARCHAR(30), Label NVARCHAR(50), PermissionCode VARCHAR(50), Hint NVARCHAR(200),
+                      NextValue INT, MinNextValue INT, NextExample NVARCHAR(60), SortOrder INT);
+DECLARE @NsTask1 INT, @NsKey1 VARCHAR(20), @NsTask2 INT, @NsKey2 VARCHAR(20), @NsMax INT;
+SELECT @NsMax = MAX(TaskNumber) FROM crm.ClientTask WHERE TenantId = @TenantId;
+INSERT INTO @NsSeq EXEC admin.usp_NumberSequence_List;
+IF NOT EXISTS (SELECT 1 FROM @NsSeq WHERE SequenceKey = 'TASK' AND MinNextValue = @NsMax + 1 AND NextValue >= @NsMax + 1)
+   OR (SELECT COUNT(*) FROM @NsSeq) <> 6
+    THROW 59181, N'usp_NumberSequence_List should list 6 sequences, TASK starting after the highest task number.', 1;
+EXEC admin.usp_NumberSequence_Set @SequenceKey = 'TASK', @NextValue = 1001;
+EXEC admin.usp_NumberSequence_Set @SequenceKey = 'INVOICE', @NextValue = 5001;
+EXEC crm.usp_ClientTask_Create @ProjectId = @ProjectId, @Title = N'Numbering task 1', @TaskId = @NsTask1 OUTPUT, @TaskKey = @NsKey1 OUTPUT;
+EXEC crm.usp_ClientTask_Create @ProjectId = @ProjectId, @Title = N'Numbering task 2', @TaskId = @NsTask2 OUTPUT, @TaskKey = @NsKey2 OUTPUT;
+IF @NsKey1 NOT LIKE '%-1001' OR @NsKey2 NOT LIKE '%-1002'
+    THROW 59182, N'Tasks should take 1001 and 1002 from the shared TASK counter.', 1;
+DELETE FROM @NsSeq;
+INSERT INTO @NsSeq EXEC admin.usp_NumberSequence_List;
+IF NOT EXISTS (SELECT 1 FROM @NsSeq WHERE SequenceKey = 'TASK' AND NextValue = 1003 AND MinNextValue = 1003)
+   OR NOT EXISTS (SELECT 1 FROM @NsSeq WHERE SequenceKey = 'INVOICE' AND NextValue = 5001 AND NextExample LIKE N'%5001')
+   OR NOT EXISTS (SELECT 1 FROM admin.AuditLog WHERE TenantId = @TenantId AND EntityType = 'NUMBER_SEQUENCE' AND EntityKey = N'INVOICE')
+    THROW 59183, N'The TASK and INVOICE sequences should show their new next numbers, and the change should be audited.', 1;
+PRINT 'ok 31 starting numbers: shared task counter, next task and invoice numbers set, audited';
+
 ------------------------------------------------------------------ Done
 IF @Keep = 1 COMMIT; ELSE ROLLBACK;
 EXEC sp_set_session_context N'TenantId', NULL;

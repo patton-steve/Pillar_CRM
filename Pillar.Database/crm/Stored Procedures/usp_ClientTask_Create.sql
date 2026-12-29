@@ -1,4 +1,5 @@
--- Creates a task and assigns its TaskKey (<project type KeyPrefix>-<next number for that prefix>).
+-- Creates a task and assigns its TaskKey (<project type KeyPrefix>-<next number>). Since handoff 28 the number comes from one
+-- tenant-wide 'TASK' counter shared by every prefix (DEV-1001, then PM-1002); Settings > Projects sets where it starts.
 -- Tenant comes from SESSION_CONTEXT; assignee, reporter and CreatedBy default to SESSION_CONTEXT UserId.
 -- Status and priority default to the tenant's IsDefault values; IsBillable defaults from the project.
 -- Needs task.create, and the project must be set up (no BLOCK rows in crm.fn_ProjectSetupIssues; the tenant picks the checks).
@@ -52,7 +53,8 @@ BEGIN
     SET @TaskPriorityId = COALESCE(@TaskPriorityId,
         (SELECT Id FROM lkp.TaskPriority WHERE TenantId = @TenantId AND IsActive = 1 AND IsDefault = 1));
     SET @AssignedUserId = COALESCE(@AssignedUserId, @UserId);
-    SET @SeqKey = 'TASK:' + @Prefix;
+    SET @SeqKey = 'TASK';
+    EXEC admin.usp_NumberSequence_EnsureTask @TenantId = @TenantId;
 
     BEGIN TRAN;
 
